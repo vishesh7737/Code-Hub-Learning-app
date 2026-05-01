@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeHub - Modern Learning Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Loading Animation -->
+    <div class="loader hidden" id="loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <button class="menu-toggle" id="menuToggle">☰</button>
+        <div class="navbar-brand" onclick="location.reload()">CodeHub</div>
+        <div class="search-container">
+            <input type="text" class="search-input" id="searchInput" placeholder="Search tutorials...">
+            <span class="search-icon">🔍</span>
+        </div>
+        <button class="theme-toggle" id="themeToggle">🌙 Dark Mode</button>
+    </nav>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="category">
+            <div class="category-title" onclick="toggleCategory(this)">
+                HTML Tutorials
+                <span class="category-arrow">▼</span>
+            </div>
+            <ul class="topic-list">
+                <li class="topic-item active" data-topic="html-intro">
+                    <span>HTML Introduction</span>
+                    <button class="bookmark-btn" onclick="toggleBookmark(event, 'html-intro')">☆</button>
+                </li>
+                <li class="topic-item" data-topic="html-basics">
+                    <span>HTML Basics</span>
+                    <button class="bookmark-btn" onclick="toggleBookmark(event, 'html-basics')">☆</button>
+                </li>
+                <li class="topic-item" data-topic="html-tags">
+                    <span>HTML Tags</span>
+                    <button class="bookmark-btn" onclick="toggleBookmark(event, 'html-tags')">☆</button>
+                </li>
+                <li class="topic-item" data-topic="html-forms">
+                    <span>HTML Forms</span>
+                    <button class="bookmark-btn" onclick="toggleBookmark(event, 'html-forms')">☆</button>
+                </li>
+                <li class="topic-item" data-topic="html-semantic">
+                    <span>Semantic HTML</span>
+                    <button class="bookmark-btn" onclick="toggleBookmark(event, 'html-semantic')">☆</button>
+                </li>
+                <li class="topic-item" data-topic="html-media">
+                    <span>HTML Media</span>
+                    <button class="bookmark-btn" onclick="toggleBookmark(event, 'html-media')">☆</button>
+                </li>
+                <li class="topic-item" data-topic="html-accessibility">
+                    <span>Accessibility</span>
+                    <button class="bookmark-btn" onclick="toggleBookmark(event, 'html-accessibility')">☆</button>
+                </li>
+            </ul>
+        </div>
+
+        <div class="category">
+            <div class="category-title" onclick="toggleCategory(this)">
+                CSS Tutorials
+                <span class="category-arrow">▼</span>
+            </div>
+            <ul class="topic-list">
+                <li class="topic-item" data-topic="css-intro">
+                    <span>CSS Introduction</span>
+                    <button class="bookmark-btn" onclick="toggleBookmark(event, 'css-intro')">☆</button>
+                </li>
+                <li class="topic-item" data-topic="css-selectors">
+                    <span>CSS Selectors</span>
+                    <button class="bookmark-btn" onclick="toggleBookmark(event, 'css-selectors')">☆</button>
+                </li>
+                <li class="topic-item" data-topic="css-flexbox">
+                    <span>CSS Flexbox</span>
+                    <button class="bookmark-btn" onclick="toggleBookmark(event, 'css-flexbox')">☆</button>
+                </li>
+                <li class="topic-item" data-topic="css-grid">
+                    <span>CSS Grid</span>
+                    <button class="bookmark-btn" onclick="toggleBookmark(event, 'css-grid')">☆</button>
+                </li>
+                <li class="topic-item" data-topic="css-responsive">
+                    <span>Responsive CSS</span>
+                    <button class="bookmark-btn" onclick="toggleBookmark(event, 'css-responsive')">☆</button>
+                </li>
+                <li class="topic-item" data-topic="css-transitions">
+                    <span>CSS Transitions</span>
+                    <button class="bookmark-btn" onclick="toggleBookmark(event, 'css-transitions')">☆</button>
+                </li>
+                <li class="topic-item" data-topic="css-animations">
+                    <span>CSS Animations</span>
+                    <button class="bookmark-btn" onclick="toggleBookmark(event, 'css-animations')">☆</button>
+                </li>
+            </ul>
+        </div>
+
+        <div class="category">
+            <div class="category-title" onclick="toggleCategory(this)">
+                JavaScript Tutorials
+                <span class="category-arrow">▼</span>
+            </div>
+            <ul class="topic-list">
+                <li class="topic-item" data-topic="js-intro">
+                    <span>JavaScript Introduction</span>
+                    <button class="bookmark-btn" onclick="toggleBookmark(event, 'js-intro')">☆</button>
+                </li>
+                <li class="topic-item" data-topic="js-variables">
+                    <span>JavaScript Variables</span>
+                    <button class="bookmark-btn" onclick="toggleBookmark(event, 'js-variables')">☆</button>
+                </li>
+                <li class="topic-item" data-topic="js-functions">
+                    <span>JavaScript Functions</span>
+                    <button class="bookmark-btn" onclick="toggleBookmark(event, 'js-functions')">☆</button>
+                </li>
+                <li class="topic-item" data-topic="js-events">
+                    <span>JavaScript Events</span>
+                    <button class="bookmark-btn" onclick="toggleBookmark(event, 'js-events')">☆</button>
+                </li>
+                <li class="topic-item" data-topic="js-dom">
+                    <span>DOM Manipulation</span>
+                    <button class="bookmark-btn" onclick="toggleBookmark(event, 'js-dom')">☆</button>
+                </li>
+                <li class="topic-item" data-topic="js-objects">
+                    <span>JavaScript Objects</span>
+                    <button class="bookmark-btn" onclick="toggleBookmark(event, 'js-objects')">☆</button>
+                </li>
+                <li class="topic-item" data-topic="js-async">
+                    <span>Async JavaScript</span>
+                    <button class="bookmark-btn" onclick="toggleBookmark(event, 'js-async')">☆</button>
+                </li>
+            </ul>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <div class="content-header">
+            <h1 class="content-title" id="contentTitle">HTML Introduction</h1>
+            <div class="typing-text" id="typingText"></div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </div>
+
+        <div id="contentArea"></div>
+
+        <div class="nav-buttons">
+            <button class="nav-btn" id="prevBtn" onclick="navigateTopic(-1)">← Previous</button>
+            <button class="nav-btn" id="nextBtn" onclick="navigateTopic(1)">Next →</button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" id="pageFooter">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About CodeHub</h3>
+                <p>Your modern platform for learning web development. Master HTML, CSS, and JavaScript with interactive tutorials.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#tutorials">Tutorials</a></li>
+                    <li><a href="#reference">Reference</a></li>
+                    <li><a href="#exercises">Exercises</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <ul class="footer-links">
+                    <li><a href="#blog">Blog</a></li>
+                    <li><a href="#community">Community</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#support">Support</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 CodeHub. All rights reserved. Built with passion for learners.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
