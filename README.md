@@ -79,3 +79,8 @@ Feel free to fork this repository and submit a pull request.
 ## 👨‍💻 Author
 
 Made with passion by a Web Developer 🚀
+
+## 🙌 Inspiration
+
+This project is inspired by learning resources and tutorials from Apna College.  
+The goal is to apply concepts practically by building a real-world interactive learning platform.
